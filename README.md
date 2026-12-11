@@ -21,6 +21,14 @@ Free text, grammar and matching questions can be read but not created or edited 
 
 **Rate limit:** ClassMarker allows 30 API requests per hour per API key (access-code calls are not counted).
 
+## Easiest: one-click Claude Desktop extension (no Node.js install)
+
+1. Download `classmarker.mcpb` (build it with `npm run pack`, or use a copy you were given).
+2. Double-click it, or drag it into Claude Desktop's **Settings → Extensions**.
+3. Click **Install** and paste your ClassMarker **API key** and **API secret** when asked. Claude Desktop stores them securely and runs the server with its built-in Node.js.
+
+The manual setup below is only needed for Claude Code or if you prefer editing the config yourself.
+
 ## 1. Get your API key and secret
 
 Sign in to classmarker.com as the account owner or an admin and open the API keys page in your account settings (up to three keys per account). Give the key access to the groups and links you want Claude to see. Copy both the **API key** and the **API secret**.
@@ -83,6 +91,10 @@ Or, inside this repo, export the two variables in your shell and use the include
 ---
 
 ## ქართულად: მოკლე ინსტრუქცია
+
+**უმარტივესი გზა:** ორჯერ დააჭირეთ `classmarker.mcpb` ფაილს (ან ჩააგდეთ Claude Desktop-ის Settings → Extensions-ში), დააჭირეთ Install და ჩაწერეთ API key და secret. Node.js-ის დაყენება საჭირო არ არის.
+
+ხელით დაყენება:
 
 1. classmarker.com-ზე, ანგარიშის პარამეტრებში, API keys გვერდზე შექმენით გასაღები და დააკოპირეთ **API key** და **API secret**.
 2. დააყენეთ [Node.js](https://nodejs.org) (18+), შემდეგ ტერმინალში: `git clone …`, `cd classmarker-mcp`, `npm install`.

@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "pack": "npm ci --omit=dev && npx -y @anthropic-ai/mcpb@2.1.2 pack . classmarker.mcpb"
   },
   "keywords": [
     "classmarker",
