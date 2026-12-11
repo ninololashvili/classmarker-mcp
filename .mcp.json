@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "classmarker": {
+      "command": "node",
+      "args": ["src/server.js"],
+      "env": {
+        "CLASSMARKER_API_KEY": "${CLASSMARKER_API_KEY}",
+        "CLASSMARKER_API_SECRET": "${CLASSMARKER_API_SECRET}"
+      }
+    }
+  }
+}

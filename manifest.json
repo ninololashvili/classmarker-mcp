@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "classmarker",
+  "display_name": "ClassMarker",
+  "version": "1.0.0",
+  "description": "Manage your ClassMarker question bank, categories, access codes and test results from Claude.",
+  "long_description": "Connects Claude to your ClassMarker account through the official ClassMarker API. Claude can list groups, links and tests, read results, create and edit questions (multiple choice, multiple response, true/false, essay), manage categories and add or remove access codes. The ClassMarker API cannot create tests themselves: assemble tests from your question bank on classmarker.com. ClassMarker allows 30 API requests per hour per key.",
+  "author": { "name": "Nino", "url": "https://github.com/ninololashvili" },
+  "repository": { "type": "git", "url": "https://github.com/ninololashvili/classmarker-mcp" },
+  "homepage": "https://github.com/ninololashvili/classmarker-mcp",
+  "license": "MIT",
+  "keywords": ["classmarker", "exams", "quiz", "education"],
+  "server": {
+    "type": "node",
+    "entry_point": "src/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/server.js"],
+      "env": {
+        "CLASSMARKER_API_KEY": "${user_config.api_key}",
+        "CLASSMARKER_API_SECRET": "${user_config.api_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ClassMarker API key",
+      "description": "From your ClassMarker account's API keys page.",
+      "required": true,
+      "sensitive": true
+    },
+    "api_secret": {
+      "type": "string",
+      "title": "ClassMarker API secret",
+      "description": "The secret shown with the API key.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "tools": [
+    { "name": "list_groups_links_tests", "description": "List groups, links and assigned tests with IDs" },
+    { "name": "get_recent_results", "description": "Get recent test results by group or link" },
+    { "name": "list_questions", "description": "List the question bank" },
+    { "name": "get_question", "description": "Get one question" },
+    { "name": "create_question", "description": "Create a question" },
+    { "name": "update_question", "description": "Update a question" },
+    { "name": "list_categories", "description": "List question categories" },
+    { "name": "create_parent_category", "description": "Create a parent category" },
+    { "name": "rename_parent_category", "description": "Rename a parent category" },
+    { "name": "create_category", "description": "Create a sub-category" },
+    { "name": "update_category", "description": "Rename or move a sub-category" },
+    { "name": "add_access_codes", "description": "Add access codes to an access list" },
+    { "name": "remove_access_codes", "description": "Remove access codes from an access list" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
